@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="2.479" tests="19" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="23"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="c:\Users\Usuario\Documents\Antigravity\calidad_antigravity\calidad_antigravity\pruebas\target\test-classes;c:\Users\Usuario\Documents\Antigravity\calidad_antigravity\calidad_antigravity\pruebas\target\classes;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Usuario\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Usuario\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\Usuario\.m2\repository\net\bytebuddy\byte-buddy\1.18.3\byte-buddy-1.18.3.jar;C:\Users\Usuario\.m2\repository\org\mockito\mockito-core\5.24.0\mockito-core-5.24.0.jar;C:\Users\Usuario\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar;C:\Users\Usuario\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Usuario\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar;C:\Users\Usuario\.m2\repository\com\google\protobuf\protobuf-java\3.25.1\protobuf-java-3.25.1.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="America/Mexico_City"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="23"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="MX"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-23.0.2.7-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\Usuario\AppData\Local\Temp\surefire14789840908676370213\surefirebooter-20261129125719421_3.jar C:\Users\Usuario\AppData\Local\Temp\surefire14789840908676370213 2026-11-29T12-57-18_920-jvmRun1 surefire-20261129125719421_1tmp surefire_0-20261129125719421_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="c:\Users\Usuario\Documents\Antigravity\calidad_antigravity\calidad_antigravity\pruebas\target\test-classes;c:\Users\Usuario\Documents\Antigravity\calidad_antigravity\calidad_antigravity\pruebas\target\classes;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Usuario\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Usuario\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\Usuario\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\Usuario\.m2\repository\net\bytebuddy\byte-buddy\1.18.3\byte-buddy-1.18.3.jar;C:\Users\Usuario\.m2\repository\org\mockito\mockito-core\5.24.0\mockito-core-5.24.0.jar;C:\Users\Usuario\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar;C:\Users\Usuario\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Usuario\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar;C:\Users\Usuario\.m2\repository\com\google\protobuf\protobuf-java\3.25.1\protobuf-java-3.25.1.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\Usuario"/>
+    <property name="user.language" value="es"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-01-21"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-23.0.2.7-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="c:\Users\Usuario\Documents\Antigravity\calidad_antigravity\calidad_antigravity\pruebas"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\Usuario\AppData\Local\Temp\surefire14789840908676370213\surefirebooter-20261129125719421_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="23.0.2+7"/>
+    <property name="user.name" value="Usuario"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-23.0.2+7"/>
+    <property name="localRepository" value="C:\Users\Usuario\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\Usuario\AppData\Local\Temp\"/>
+    <property name="java.version" value="23.0.2"/>
+    <property name="user.dir" value="c:\Users\Usuario\Documents\Antigravity\calidad_antigravity\calidad_antigravity\pruebas"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-23.0.2.7-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:/Users/Usuario/.gemini/antigravity/bin;C:\Program Files\Eclipse Adoptium\jdk-23.0.2.7-hotspot\bin;C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Eclipse Adoptium\jdk-23.0.2.7-hotspot\bin;C:\Program Files\Eclipse Adoptium\jdk-23.0.2.7-hotspot\bin;C:\Users\Usuario\AppData\Local\Microsoft\WindowsApps;C:\Users\Usuario\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Usuario\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\Usuario\AppData\Local\Programs\Antigravity IDE\bin;;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="23.0.2+7"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="67.0"/>
+    <property name="argLine" value="-javaagent:C:\Users\Usuario\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar"/>
+  </properties>
+  <testcase name="testFindAllUsersCaminoFeliz" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="2.244"/>
+  <testcase name="testCreateUserPasswordFueraDeLongitudRetornaNull" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.022"/>
+  <testcase name="testFindUserByIdInexistenteRetornaNull" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.01"/>
+  <testcase name="testDeleteUserCaminoFeliz" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.013"/>
+  <testcase name="testCreateUserCaminoFeliz" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.013"/>
+  <testcase name="testUpdateUserInexistenteLanzaIllegalArgumentException" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.019"/>
+  <testcase name="testUpdateUserSoloPasswordCuandoNombreEsVacioONulo" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.012"/>
+  <testcase name="testFindAllUsersBaseVacia" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.006"/>
+  <testcase name="testCreateUserEmailInvalidoRetornaNull" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.007"/>
+  <testcase name="testUpdateUserCaminoFeliz" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.008"/>
+  <testcase name="testFindAllUsersCuandoDaoRetornaNull" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.011"/>
+  <testcase name="testFindUserByEmailNoExistenteRetornaNull" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.006"/>
+  <testcase name="testFindUserByIdCaminoFeliz" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.019"/>
+  <testcase name="testFindUserByEmailCaminoFeliz" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.009"/>
+  <testcase name="testCreateUserNombreNuloOVacioRetornaNull" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.007"/>
+  <testcase name="testUpdateUserSoloNombreCuandoPasswordEsInvalida" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.007"/>
+  <testcase name="testCreateUserPasswordEnLimitesPermitidos" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.008"/>
+  <testcase name="testDeleteUserInexistenteRetornaFalse" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.007"/>
+  <testcase name="testCreateUserEmailYaExistenteRetornaExistenteSinDuplicar" classname="com.fca.calidad.unitcrud.servicio.UsuarioServicioTest" time="0.009"/>
+</testsuite>

@@ -1,0 +1,7 @@
+com\fca\calidad\unitarias\Calculadora.class
+com\fca\calidad\unitcrud\servicio\UsuarioServicio.class
+com\fca\calidad\unitcrud\dao\DAOUsuarioMySQL.class
+com\fca\calidad\unitcrud\dao\IDAOUsuario.class
+com\fca\calidad\unitcrud\modelo\Usuario.class
+com\fca\calidad\App.class
+com\fca\calidad\unitcrud\servicio\LoginService.class
