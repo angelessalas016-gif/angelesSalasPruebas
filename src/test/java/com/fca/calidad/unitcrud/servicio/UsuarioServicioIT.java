@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStream;
+import java.util.Comparator;
 import java.util.List;
 
 import org.dbunit.Assertion;
@@ -118,43 +119,70 @@ public class UsuarioServicioIT extends DBTestCase {
         Assertion.assertEquals(expectedTable, actualTable);
     }
 
-    @Test
-    public void testFindAllUsers() {
-        List<Usuario> usuarios = servicio.findAllUsers();
+    /**
+     * Compara un Usuario devuelto por el servicio contra una fila de un archivo XML.
+     */
+    private void compararUsuarioConFila(Usuario usuario, ITable tablaEsperada, int fila) throws Exception {
+        assertNotNull(usuario);
+        assertEquals(Integer.parseInt(tablaEsperada.getValue(fila, "id").toString()), usuario.getId());
+        assertEquals(tablaEsperada.getValue(fila, "nombre"), usuario.getNombre());
+        assertEquals(tablaEsperada.getValue(fila, "email"), usuario.getEmail());
+        assertEquals(tablaEsperada.getValue(fila, "password"), usuario.getPassword());
+    }
 
-        assertThat(usuarios).hasSize(2);
-        assertThat(usuarios).extracting(Usuario::getEmail)
-                .containsExactlyInAnyOrder("ana@correo.com", "luis@correo.com");
+    /**
+     * Verifica que la tabla Usuario de la base sigue igual que usuario_init.xml
+     * (las busquedas no deben modificar datos).
+     */
+    private void verificarTablaSinCambios() throws Exception {
+        ITable actualTable = getConnection().createDataSet().getTable("Usuario");
+        ITable expectedTable = getDataSet().getTable("Usuario");
+        Assertion.assertEquals(expectedTable, actualTable);
     }
 
     @Test
-    public void testFindUserByEmail() {
+    public void testFindAllUsers() throws Exception {
+        List<Usuario> usuarios = servicio.findAllUsers();
+        usuarios.sort(Comparator.comparingInt(Usuario::getId));
+
+        ITable expectedTable = cargarDataSet("usuario_find_all_expected.xml").getTable("Usuario");
+
+        assertThat(usuarios).hasSize(expectedTable.getRowCount());
+        for (int i = 0; i < expectedTable.getRowCount(); i++) {
+            compararUsuarioConFila(usuarios.get(i), expectedTable, i);
+        }
+        verificarTablaSinCambios();
+    }
+
+    @Test
+    public void testFindUserByEmail() throws Exception {
         Usuario encontrado = servicio.findUserByEmail("luis@correo.com");
 
-        assertNotNull(encontrado);
-        assertEquals(2, encontrado.getId());
-        assertEquals("Luis Perez", encontrado.getNombre());
-        assertEquals("luis@correo.com", encontrado.getEmail());
+        ITable expectedTable = cargarDataSet("usuario_find_email_expected.xml").getTable("Usuario");
+
+        compararUsuarioConFila(encontrado, expectedTable, 0);
+        verificarTablaSinCambios();
     }
 
     @Test
-    public void testFindUserById() {
+    public void testFindUserById() throws Exception {
         Usuario encontrado = servicio.findUserById(1);
 
-        assertNotNull(encontrado);
-        assertEquals(1, encontrado.getId());
-        assertEquals("Ana Lopez", encontrado.getNombre());
-        assertEquals("ana@correo.com", encontrado.getEmail());
+        ITable expectedTable = cargarDataSet("usuario_find_id_expected.xml").getTable("Usuario");
+
+        compararUsuarioConFila(encontrado, expectedTable, 0);
+        verificarTablaSinCambios();
     }
 
     @Test
-    public void testUpdateUser() throws Exception {
-        Usuario datosNuevos = new Usuario("Ana Actualizada", "ana@correo.com", "nuevaClave9", 1);
+    public void testUpdatePassword() throws Exception {
+        // Nombre vacio: el servicio solo debe actualizar el password
+        Usuario datosNuevos = new Usuario("", "ana@correo.com", "nuevaClave9", 1);
 
         Usuario actualizado = servicio.updateUser(datosNuevos);
 
         assertNotNull(actualizado);
-        assertEquals("Ana Actualizada", actualizado.getNombre());
+        assertEquals("Ana Lopez", actualizado.getNombre());
         assertEquals("nuevaClave9", actualizado.getPassword());
 
         ITable actualTable = getConnection().createDataSet().getTable("Usuario");

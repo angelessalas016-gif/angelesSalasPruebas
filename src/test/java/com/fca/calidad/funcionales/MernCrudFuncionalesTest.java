@@ -24,10 +24,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class MernCrudFuncionalesTest {
 
-    private static final String BASE_URL = "https://mern-crud-mpfr.onrender.com/";
-    private static final String PREFIJO_NOMBRE = "AS_";
-    private static final String PREFIJO_EMAIL = "as_";
-    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("MMddHHmmssSSS");
+    private static final String baseUrl = "https://mern-crud-mpfr.onrender.com/";
+    private static final String prefijoNombre = "AS_";
+    private static final String prefijoEmail = "as_";
+    private static final DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("MMddHHmmssSSS");
 
     private WebDriver driver;
     private WebDriverWait wait;
@@ -41,7 +41,7 @@ public class MernCrudFuncionalesTest {
         WebDriverWait waitCargaInicial = new WebDriverWait(driver, Duration.ofSeconds(30));
         wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
-        driver.get(BASE_URL);
+        driver.get(baseUrl);
         // Espera extendida para la primera carga del servidor en Render
         waitCargaInicial
                 .until(ExpectedConditions.elementToBeClickable(By.xpath("//button[contains(text(),'Add New')]")));
@@ -91,15 +91,15 @@ public class MernCrudFuncionalesTest {
     }
 
     private String generarSufijoUnico() {
-        return LocalDateTime.now().format(FORMATO_FECHA);
+        return LocalDateTime.now().format(formatoFecha);
     }
 
     private String generarNombreUnico(String base, String sufijo) {
-        return PREFIJO_NOMBRE + base + "_" + sufijo;
+        return prefijoNombre + base + "_" + sufijo;
     }
 
     private String generarEmailUnico(String base, String sufijo) {
-        return PREFIJO_EMAIL + base + "_" + sufijo + "@correo.com";
+        return prefijoEmail + base + "_" + sufijo + "@correo.com";
     }
 
     private By selectorFilaPorEmail(String email) {
