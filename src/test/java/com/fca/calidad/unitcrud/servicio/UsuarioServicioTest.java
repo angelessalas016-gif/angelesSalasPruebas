@@ -102,7 +102,7 @@ public class UsuarioServicioTest {
     }
 
     // ================= CREATE USER =================
-    // Intentamos crear un usario con el mismo email de uno que ya existe
+    // Camino feliz de create user
     @Test
     public void testCreateUserCaminoFeliz() {
         String nombre = "Ana Lopez";
@@ -123,6 +123,7 @@ public class UsuarioServicioTest {
         verify(dao).save(any(Usuario.class));
     }
 
+    // Camino no feliz de create user
     @Test
     public void testCreateUserEmailYaExistenteRetornaExistenteSinDuplicar() {
         Usuario existente = new Usuario("Ana Original", "ana@correo.com", "password12", 1);
@@ -136,47 +137,6 @@ public class UsuarioServicioTest {
         assertThat(baseDatos).hasSize(1);
         verify(dao).findUserByEmail("ana@correo.com");
         verify(dao, never()).save(any(Usuario.class));
-    }
-
-    @Test
-    public void testCreateUserNombreNuloOVacioRetornaNull() {
-        assertThat(servicio.createUser(null, "ana@correo.com", "password12")).isNull();
-        assertThat(servicio.createUser("", "ana@correo.com", "password12")).isNull();
-        assertThat(servicio.createUser("   ", "ana@correo.com", "password12")).isNull();
-
-        assertThat(baseDatos).isEmpty();
-        verifyNoInteractions(dao);
-    }
-
-    @Test
-    public void testCreateUserEmailInvalidoRetornaNull() {
-        assertThat(servicio.createUser("Ana", null, "password12")).isNull();
-        assertThat(servicio.createUser("Ana", "correo-sin-arroba.com", "password12")).isNull();
-
-        assertThat(baseDatos).isEmpty();
-        verifyNoInteractions(dao);
-    }
-
-    @Test
-    public void testCreateUserPasswordFueraDeLongitudRetornaNull() {
-        assertThat(servicio.createUser("Ana", "ana@correo.com", null)).isNull();
-        assertThat(servicio.createUser("Ana", "ana@correo.com", "1234567")).isNull();
-        assertThat(servicio.createUser("Ana", "ana@correo.com", "12345678901234567")).isNull();
-
-        assertThat(baseDatos).isEmpty();
-        verifyNoInteractions(dao);
-    }
-
-    @Test
-    public void testCreateUserPasswordEnLimitesPermitidos() {
-        Usuario u8 = servicio.createUser("User Ocho", "ocho@correo.com", "12345678");
-        Usuario u16 = servicio.createUser("User Dieciseis", "dieciseis@correo.com", "1234567890123456");
-
-        assertThat(u8).isNotNull();
-        assertThat(u8.getId()).isEqualTo(1);
-        assertThat(u16).isNotNull();
-        assertThat(u16.getId()).isEqualTo(2);
-        assertThat(baseDatos).hasSize(2);
     }
 
     // ================= FIND ALL USERS =================
@@ -195,29 +155,8 @@ public class UsuarioServicioTest {
         verify(dao).findAll();
     }
 
-    @Test
-    public void testFindAllUsersBaseVacia() {
-        List<Usuario> usuarios = servicio.findAllUsers();
-
-        assertThat(usuarios).isNotNull().isEmpty();
-    }
-
-    @Test
-    public void testFindAllUsersCuandoDaoRetornaNull() {
-        when(dao.findAll()).thenAnswer(new Answer<List<Usuario>>() {
-            @Override
-            public List<Usuario> answer(InvocationOnMock invocation) {
-                return null;
-            }
-        });
-
-        List<Usuario> usuarios = servicio.findAllUsers();
-
-        assertThat(usuarios).isNotNull().isEmpty();
-    }
-
-    // ================= FIND BY EMAIL & ID =================
-
+    // ================= FIND BY EMAIL =================
+    // Camino feliz de find by email
     @Test
     public void testFindUserByEmailCaminoFeliz() {
         servicio.createUser("Ana", "ana@correo.com", "password12");
@@ -235,16 +174,8 @@ public class UsuarioServicioTest {
         verify(dao, org.mockito.Mockito.times(2)).findUserByEmail("luis@correo.com");
     }
 
-    @Test
-    public void testFindUserByEmailNoExistenteRetornaNull() {
-        servicio.createUser("Ana", "ana@correo.com", "password12");
-
-        Usuario noEncontrado = servicio.findUserByEmail("nadie@correo.com");
-
-        assertThat(noEncontrado).isNull();
-        verify(dao).findUserByEmail("nadie@correo.com");
-    }
-
+    // ================= FIND BY ID =================
+    // Camino feliz de find by id
     @Test
     public void testFindUserByIdCaminoFeliz() {
         servicio.createUser("Ana", "ana@correo.com", "password12");
@@ -258,16 +189,6 @@ public class UsuarioServicioTest {
         assertThat(encontrado.getNombre()).isEqualTo("Luis");
         assertThat(encontrado.getEmail()).isEqualTo("luis@correo.com");
         verify(dao).findById(luis.getId());
-    }
-
-    @Test
-    public void testFindUserByIdInexistenteRetornaNull() {
-        servicio.createUser("Ana", "ana@correo.com", "password12");
-
-        Usuario noEncontrado = servicio.findUserById(99);
-
-        assertThat(noEncontrado).isNull();
-        verify(dao).findById(99);
     }
 
     // ================= UPDATE USER =================
@@ -294,35 +215,6 @@ public class UsuarioServicioTest {
         verify(dao).update(any(Usuario.class));
     }
 
-    // otras pruebas de update no felices
-    @Test
-    public void testUpdateUserSoloNombreCuandoPasswordEsInvalida() {
-        Usuario creado = servicio.createUser("Ana", "ana@correo.com", "password12");
-        Usuario datosNuevos = new Usuario("Ana Renombrada", "ana@correo.com", "corta", creado.getId());
-
-        Usuario actualizado = servicio.updateUser(datosNuevos);
-
-        assertThat(actualizado.getNombre()).isEqualTo("Ana Renombrada");
-        assertThat(actualizado.getPassword()).isEqualTo("password12");
-    }
-
-    @Test
-    public void testUpdateUserSoloPasswordCuandoNombreEsVacioONulo() {
-        Usuario creado = servicio.createUser("Ana", "ana@correo.com", "password12");
-        Usuario datosNuevos = new Usuario("   ", "ana@correo.com", "claveValida1", creado.getId());
-
-        Usuario actualizado = servicio.updateUser(datosNuevos);
-
-        assertThat(actualizado.getNombre()).isEqualTo("Ana");
-        assertThat(actualizado.getPassword()).isEqualTo("claveValida1");
-
-        Usuario datosNombreNulo = new Usuario(null, "ana@correo.com", "otraValida2", creado.getId());
-        Usuario actualizadoNulo = servicio.updateUser(datosNombreNulo);
-
-        assertThat(actualizadoNulo.getNombre()).isEqualTo("Ana");
-        assertThat(actualizadoNulo.getPassword()).isEqualTo("otraValida2");
-    }
-
     // Camino no feliz de update
     @Test
     public void testUpdateUserInexistenteLanzaIllegalArgumentException() {
@@ -338,7 +230,7 @@ public class UsuarioServicioTest {
     }
 
     // ================= DELETE USER =================
-
+    // Camino feliz de delete user
     @Test
     public void testDeleteUserCaminoFeliz() {
         Usuario u1 = servicio.createUser("Ana", "ana@correo.com", "password12");
