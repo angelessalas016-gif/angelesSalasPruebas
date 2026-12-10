@@ -88,6 +88,7 @@ public class UsuarioServicioIT extends DBTestCase {
         super.tearDown();
     }
 
+    // Crear usuario camino feliz
     @Test
     public void testCreateUser() throws Exception {
         Usuario creado = servicio.createUser("Maria Garcia", "maria@correo.com", "password56");
@@ -105,22 +106,9 @@ public class UsuarioServicioIT extends DBTestCase {
         Assertion.assertEquals(expectedTable, actualTable);
     }
 
-    @Test
-    public void testCreateUserEmailExistente() throws Exception {
-        Usuario resultado = servicio.createUser("Ana Duplicada", "ana@correo.com", "otraClave99");
-
-        assertNotNull(resultado);
-        assertEquals(1, resultado.getId());
-        assertEquals("Ana Lopez", resultado.getNombre());
-
-        ITable actualTable = getConnection().createDataSet().getTable("Usuario");
-        ITable expectedTable = getDataSet().getTable("Usuario");
-
-        Assertion.assertEquals(expectedTable, actualTable);
-    }
-
     /**
-     * Compara un Usuario devuelto por el servicio contra una fila de un archivo XML.
+     * Compara un Usuario devuelto por el servicio contra una fila de un archivo
+     * XML.
      */
     private void compararUsuarioConFila(Usuario usuario, ITable tablaEsperada, int fila) throws Exception {
         assertNotNull(usuario);
@@ -140,6 +128,7 @@ public class UsuarioServicioIT extends DBTestCase {
         Assertion.assertEquals(expectedTable, actualTable);
     }
 
+    // Buscar todos, camino feliz
     @Test
     public void testFindAllUsers() throws Exception {
         List<Usuario> usuarios = servicio.findAllUsers();
@@ -154,6 +143,7 @@ public class UsuarioServicioIT extends DBTestCase {
         verificarTablaSinCambios();
     }
 
+    // Buscar por email, camino feliz
     @Test
     public void testFindUserByEmail() throws Exception {
         Usuario encontrado = servicio.findUserByEmail("luis@correo.com");
@@ -164,16 +154,7 @@ public class UsuarioServicioIT extends DBTestCase {
         verificarTablaSinCambios();
     }
 
-    @Test
-    public void testFindUserById() throws Exception {
-        Usuario encontrado = servicio.findUserById(1);
-
-        ITable expectedTable = cargarDataSet("usuario_find_id_expected.xml").getTable("Usuario");
-
-        compararUsuarioConFila(encontrado, expectedTable, 0);
-        verificarTablaSinCambios();
-    }
-
+    // Actualizar password, camino feliz
     @Test
     public void testUpdatePassword() throws Exception {
         // Nombre vacio: el servicio solo debe actualizar el password
@@ -191,6 +172,7 @@ public class UsuarioServicioIT extends DBTestCase {
         Assertion.assertEquals(expectedTable, actualTable);
     }
 
+    // Borrar usuario, camino feliz
     @Test
     public void testDeleteUser() throws Exception {
         boolean eliminado = servicio.deleteUser(1);

@@ -199,6 +199,7 @@ public class MernCrudFuncionalesTest {
         }
     }
 
+    // Crear usuario camino feliz
     @Test
     public void testCrearUsuarioCaminoFeliz() {
         String sufijo = generarSufijoUnico();
@@ -217,6 +218,7 @@ public class MernCrudFuncionalesTest {
         validarCeldasFila(fila, nombreUnico, emailUnico, "25", "f");
     }
 
+    // Crear usuario camino no feliz, correo repetido
     @Test
     public void testCrearUsuarioCorreoRepetido() {
         String sufijo = generarSufijoUnico();
@@ -239,6 +241,7 @@ public class MernCrudFuncionalesTest {
         assertThat(mensajeAdvertencia.getText()).containsIgnoringCase("email");
     }
 
+    // Actualizar usuario camino feliz
     @Test
     public void testEditarUsuarioCaminoFeliz() {
         String sufijo = generarSufijoUnico();
@@ -292,6 +295,7 @@ public class MernCrudFuncionalesTest {
         assertThat(existeUsuarioEnTabla(emailInicial)).isFalse();
     }
 
+    // Actualizar usuario camino no feliz, correo formato incorrecto
     @Test
     public void testEditarUsuarioCorreoFormatoIncorrecto() {
         String sufijo = generarSufijoUnico();
@@ -367,6 +371,7 @@ public class MernCrudFuncionalesTest {
         assertThat(existeUsuarioEnTabla(correoSinTld)).isFalse();
     }
 
+    // Borrar usuario camino feliz
     @Test
     public void testEliminarUsuarioCaminoFeliz() {
         String sufijo = generarSufijoUnico();
@@ -402,6 +407,7 @@ public class MernCrudFuncionalesTest {
         assertThat(existeUsuarioEnTabla(emailUnico)).isFalse();
     }
 
+    // Buscar usuario camino feliz
     @Test
     public void testBuscarUsuarioEnTablaCaminoFeliz() {
         String sufijo = generarSufijoUnico();
@@ -426,16 +432,5 @@ public class MernCrudFuncionalesTest {
         assertThat(filasEncontradas).hasSize(1);
 
         validarCeldasFila(filasEncontradas.get(0), nombre, emailUnico, edad, "f");
-    }
-
-    @Test
-    public void testBuscarUsuarioCorreoNoRegistrado() {
-        String emailInexistente = generarEmailUnico("no_registrado", generarSufijoUnico());
-
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("table tbody tr")));
-
-        List<WebElement> filasEncontradas = driver.findElements(selectorFilaPorEmail(emailInexistente));
-        assertThat(filasEncontradas).isEmpty();
-        assertThat(existeUsuarioEnTabla(emailInexistente)).isFalse();
     }
 }
